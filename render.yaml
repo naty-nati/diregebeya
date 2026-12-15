@@ -5,7 +5,7 @@ services:
     name: diregebeya-backend
     runtime: docker
     dockerfilePath: ./backend/diregebeya-backend/Dockerfile
-    dockerContext: ./backend/diregebeya-backend
+    dockerContext: ./backend
     healthCheckPath: /api/health
     envVars:
       - key: SPRING_PROFILES_ACTIVE

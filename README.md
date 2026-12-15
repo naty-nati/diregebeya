@@ -143,10 +143,10 @@ This project is for educational and portfolio purposes.
 
 ## Deployment
 
-Vercel cannot run Java, so the Spring Boot API is hosted separately and both Vercel apps point to it.
+Vercel cannot run Java, so the API is hosted on Render. Render serves **API + storefront as one app** (the storefront is bundled
+into the Spring Boot jar and served at `/`, calling `/api` on the same origin). The admin dashboard is a separate Vercel project.
 
-1. **API + database (Render)** – New → Blueprint → select this repo (`render.yaml`). Set `DB_URL`
-   (`jdbc:postgresql://<host>:5432/<db>`) and `CORS_ALLOWED_ORIGINS` (your two Vercel URLs, comma separated).
-   Change the seeded admin password via `app.seed.admin.*` env vars.
-2. **Storefront (Vercel)** – Import repo, Root Directory `backend/diregebeya-web`, env `API_URL=https://<your-api>.onrender.com`.
-3. **Admin (Vercel)** – Import repo, Root Directory `backend/diregebeya-admin`, env `BACKEND_API_URL=https://<your-api>.onrender.com`.
+1. **API + storefront + database (Render)** – New → Blueprint → select this repo (`render.yaml`). Set `DB_URL`
+   (`jdbc:postgresql://<host>:5432/<db>`) and `CORS_ALLOWED_ORIGINS` (your admin's Vercel URL). Change the seeded admin
+   password via `APP_SEED_ADMIN_EMAIL` / `APP_SEED_ADMIN_PASSWORD`.
+2. **Admin (Vercel)** – Import repo, Root Directory `backend/diregebeya-admin`, env `BACKEND_API_URL=https://<your-service>.onrender.com`.
