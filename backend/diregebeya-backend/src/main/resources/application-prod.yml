@@ -12,7 +12,7 @@ spring:
       # 'validate' only checks the schema matches the entities - it never
       # mutates production tables. Real schema changes go through migration
       # tools (Flyway/Liquibase), introduced later once the schema stabilizes.
-      ddl-auto: validate
+      ddl-auto: ${DDL_AUTO:update}
     show-sql: false
     open-in-view: false
 

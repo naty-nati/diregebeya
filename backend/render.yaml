@@ -1,0 +1,27 @@
+# Render blueprint: Spring Boot API (Docker) + managed Postgres.
+# Vercel cannot run Java, so the API lives here; both Vercel apps call it.
+services:
+  - type: web
+    name: diregebeya-backend
+    runtime: docker
+    dockerfilePath: ./diregebeya-backend/Dockerfile
+    dockerContext: ./diregebeya-backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_URL
+        sync: false   # jdbc:postgresql://<internal-host>:5432/<db>  (Render gives postgres://, Spring needs the jdbc: form)
+      - key: DB_USERNAME
+        fromDatabase: { name: diregebeya-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: diregebeya-db, property: password }
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SERVER_PORT
+        value: "8080"
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false   # e.g. https://your-store.vercel.app,https://your-admin.vercel.app
+databases:
+  - name: diregebeya-db
+    plan: free

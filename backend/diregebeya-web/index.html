@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dire Gebeya</title>
+<script src="/config.js"></script>
 <style>
 :root{
   --ink:#141210; --ink2:#3B3630; --muted:#7C756D; --faint:#A9A29A;
@@ -224,7 +225,7 @@ footer.foot a:hover{color:#F2EFE9}
    Swap MOCK for axios calls; the render layer needs no changes.
    ------------------------------------------------------------------ */
 
-var API = 'http://localhost:8080/api';   // no /v1 - matches your controllers
+var API = (window.__API_URL__ || (location.hostname==='localhost'||location.hostname==='127.0.0.1' ? 'http://localhost:8080' : '')) + '/api';   // no /v1 - matches your controllers
 
 /* -- icons -- */
 var I = {
